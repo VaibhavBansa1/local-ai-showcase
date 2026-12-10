@@ -59,11 +59,13 @@ Tokens per second (tok/s) is how fast a model writes. One token is about three q
 
 ### Floating Chinatown island (3D web page, one prompt)
 
+Inkling was the best local island among the first three models. Qwen4 arrived later, in round 2, and looked better despite a few fixable bugs.
+
 | Rank | Model | Result |
 | --- | --- | --- |
 | 1 | Claude (comparison) | Rocky underside, curved roofs, metro, smooth day/night |
-| 2 | Inkling 2 Mini | Best local island: one shot, 12 minutes, tiered pagoda roofs, elevated metro, waterfalls |
-| 3 | Qwen4-35B-A3B | 7.5 minutes, every requested element, good night mode; cracked floating rocks, metro ring through the pagoda |
+| 2 | Qwen4-35B-A3B | Best-looking local island: 7.5 minutes, every requested element, good night mode; train flipped upside down, cracked floating rocks, metro ring through the pagoda |
+| 3 | Inkling 2 Mini | Best of the first round: one shot, 12 minutes, tiered pagoda roofs, elevated metro, waterfalls; night mode too dark |
 | 4 | Qwen3.8 27B (agent) | 12.8 minutes with thinking off; huge flat black roofs |
 | 5 | Gemma 4 12B | Island sideways; in round 2 it claimed 12 fixes and saved nothing |
 
