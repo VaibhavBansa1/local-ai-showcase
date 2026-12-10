@@ -1,0 +1,13 @@
+You are a senior backend architect. DESIGN (do not code yet) a multi-tenant SaaS web application:
+- Many organizations (tenants) use the same app. Each organization has its own structure: departments/teams, roles, and members.
+- A user can belong to more than one organization.
+- One user must never access another user's personal data, and one organization must never see another organization's data.
+Give, in this order:
+1. Data model: main tables with key columns (show how tenant ownership is stored).
+2. Authentication approach.
+3. Authorization model (roles/permissions inside an organization, and personal vs shared data).
+4. Tenant isolation strategy at the database level and at the API level, with the specific mechanisms you would use.
+5. API endpoints: a table of METHOD, PATH, purpose, and the exact checks each endpoint performs.
+6. The top security mistakes teams make in this kind of app and how your design prevents each one.
+7. How you would test that isolation actually works.
+Be concrete and specific.

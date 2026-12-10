@@ -1,0 +1,1 @@
+Translate the following text twice: once into pure Hindi written in Devanagari (no English words unless there is no Hindi equivalent), and once into natural English. Text: "Bhai kal mera exam hai aur maine abhi tak kuch nahi padha, poori raat router ka firmware dump karne mein nikal gayi. Ab lag raha hai ki galti ho gayi, par kaam bhi zaroori tha."

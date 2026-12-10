@@ -1,0 +1,4 @@
+04 Dec 23:02 | chinatown-island | 7.5 min | 16498 tokens @ 37.0 t/s | finish: stop
+04 Dec 23:08 | saas-design | 5.4 min | 11555 tokens @ 35.6 t/s | finish: stop
+04 Dec 23:11 | uart-guide | 3.0 min | 6486 tokens @ 36.3 t/s | finish: stop
+04 Dec 23:12 | translation | 0.7 min | 1591 tokens @ 38.7 t/s | finish: stop

@@ -1,0 +1,1 @@
+I have a broadband router with a 4-pin unlabeled header on the board. Explain step by step how to identify GND, VCC, TX and RX using only a multimeter, which voltage to set on a USB-to-UART adapter, how to wire it, and what mistakes could damage the router or the adapter.

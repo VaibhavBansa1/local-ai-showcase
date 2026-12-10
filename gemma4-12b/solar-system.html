@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Solar System</title>
+    <style>
+        body { margin: 0; overflow: hidden; background-color: #000; font-family: sans-serif; }
+        canvas { display: block; }
+        
+        #info-panel {
+            position: absolute;
+            color: white;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid white;
+            border-radius: 5px;
+            pointer-events: none;
+            display: none;
+            font-size: 14px;
+            z-index: 10;
+        }
+
+        #controls {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid white;
+            border-radius: 8px;
+            color: white;
+            z-index: 20;
+        }
+
+        .ctrl-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        input[type=range] {
+            cursor: pointer;
+        }
+
+        button {
+            cursor: pointer;
+            padding: 5px 10px;
+            background: #444;
+            color: white;
+            border: 1px solid white;
+            border-radius: 4px;
+        }
+        button:hover {
+            background: #666;
+        }
+    </style>
+</head>
+<body>
+    <div id="info-panel"></div>
+    <div id="controls">
+        <div class="ctrl-row">
+            <label>Speed</label>
+            <input type="range" id="speed-slider" min="0" max="5" step="0.1" value="1">
+            <span id="speed-val">1x</span>
+        </div>
+        <button id="pause-btn">Pause</button>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        // Scene setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 2000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.body.appendChild(renderer.domElement);
+
+        // Controls
+        const controls = new OrbitControls(camera, renderer.domElement);
+        camera.position.set(0, 120, 260);
+        controls.update();
+
+        // Lights
+        const sunLight = new THREE.PointLight(0xffffff, 3, 0, 0);
+        scene.add(sunLight);
+        const ambientLight = new THREE.AmbientLight(0x404040, 0.4);
+        scene.add(ambientLight);
+
+        // Starfield
+        const starGeometry = new THREE.BufferGeometry();
+        const starCount = 5000;
+        const posArray = new Float32Array(starCount * 3);
+        for (let i = 0; i < starCount; i++) {
+            const r = 600 + Math.random() * 300;
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos((Math.random() * 2) - 1);
+            posArray[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+            posArray[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+            posArray[i * 3 + 2] = r * Math.cos(phi);
+        }
+        starGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const starMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 0.7 });
+        const stars = new THREE.Points(starGeometry, starMaterial);
+        scene.add(stars);
+
+        // Sun
+        const sunGeo = new THREE.SphereGeometry(15, 32, 32);
+        const sunMat = new THREE.MeshBasicMaterial({ color: 0xffcc00 });
+        const sun = new THREE.Mesh(sunGeo, sunMat);
+        scene.add(sun);
+
+        // Sun Glow - Sprite with Radial Gradient
+        const canvas = document.createElement('canvas');
+        canvas.width = 256;
+        canvas.height = 256;
+        const ctx = canvas.getContext('2d');
+        const grad = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+        grad.addColorStop(0, 'rgba(255, 204, 0, 1)');
+        grad.addColorStop(0.5, 'rgba(255, 204, 0, 0.5)');
+        grad.addColorStop(1, 'rgba(255, 204, 0, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 256, 256);
+        
+        const spriteMap = new THREE.CanvasTexture(canvas);
+        const spriteMat = new THREE.SpriteMaterial({ 
+            map: spriteMap, 
+            blending: THREE.AdditiveBlending,
+            depthWrite: false 
+        });
+        const sunGlow = new THREE.Sprite(spriteMat);
+        sunGlow.scale.set(90, 90, 1);
+        sun.add(sunGlow);
+
+        // Planet Data
+        const planets = [
+            { name: "Mercury", color: 0xaaaaaa, size: 2, dist: 30, speed: 0.04, diameter: 2430, distance: 57.9 },
+            { name: "Venus", color: 0xe3bb76, size: 4, dist: 50, speed: 0.015, diameter: 12104, distance: 108.2 },
+            { name: "Earth", color: 0x2233ff, size: 4.5, dist: 75, speed: 0.01, diameter: 12742, distance: 215.2 },
+            { name: "Mars", color: 0xff5522, size: 3, dist: 100, speed: 0.008, diameter: 6779, distance: 453.6 },
+            { name: "Jupiter", color: 0xd39c7e, size: 10, dist: 150, speed: 0.004, diameter: 139820, distance: 1496 },
+            { name: "Saturn", color: 0xc5ab6e, size: 8, dist: 190, speed: 0.002, diameter: 116460, distance: 2871 }
+        ];
+
+        // Helper for procedural textures
+        function createProceduralTexture(type) {
+            const canvas = document.createElement('canvas');
+            const size = 256;
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            if (type === 'jupiter') {
+                ctx.fillStyle = '#d39c7e';
+                ctx.fillRect(0, 0, size, size);
+                ctx.fillStyle = '#fff';
+                for (let i = 0; i < 10; i++) {
+                    ctx.fillRect(0, (i * size / 10), size, size / 12);
+                }
+            } else if (type === 'saturn') {
+                ctx.fillStyle = '#c5ab6e';
+                ctx.fillRect(0, 0, size, size);
+                ctx.fillStyle = '#fff';
+                for (let i = 0; i < 8; i++) {
+                    ctx.fillRect(0, (i * size / 8), size, size / 15);
+                }
+            } else if (type === 'earth') {
+                ctx.fillStyle = '#2233ff';
+                ctx.fillRect(0, 0, size, size);
+                for (let i = 0; i < 50; i++) {
+                    ctx.fillStyle = Math.random() > 0.5 ? '#22ff44' : '#ffffff';
+                    ctx.fillRect(Math.random() * size, Math.random() * size, Math.random() * 20, Math.random() * 20);
+                }
+            } else if (type === 'mercury' || type === 'mars') {
+                ctx.fillStyle = type === 'mercury' ? '#aaaaaa' : '#ff5522';
+                ctx.fillRect(0, 0, size, size);
+                for (let i = 0; i < 200; i++) {
+                    ctx.fillStyle = 'rgba(0,0,0,0.3)';
+                    ctx.fillRect(Math.random() * size, Math.random() * size, 2, 2);
+                }
+            }
+            
+            const texture = new THREE.CanvasTexture(canvas);
+            return texture;
+        }
+
+        const planetMeshes = [];
+        planets.forEach(p => {
+            const geo = new THREE.SphereGeometry(p.size, 32, 32);
+            let mat;
+            if (p.name === 'Jupiter') mat = new THREE.MeshStandardMaterial({ map: createProceduralTexture('jupiter') });
+            else if (p.name === 'Saturn') mat = new THREE.MeshStandardMaterial({ map: createProceduralTexture('saturn') });
+            else if (p.name === 'Earth') mat = new THREE.MeshStandardMaterial({ map: createProceduralTexture('earth') });
+            else if (p.name === 'Mercury') mat = new THREE.MeshStandardMaterial({ map: createProceduralTexture('mercury') });
+            else if (p.name === 'Mars') mat = new THREE.MeshStandardMaterial({ map: createProceduralTexture('mars') });
+            else mat = new THREE.MeshStandardMaterial({ color: p.color });
+
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.userData = { ...p, angle: Math.random() * Math.PI * 2 };
+            scene.add(mesh);
+            planetMeshes.push(mesh);
+
+            // Orbit ring
+            const orbitGeo = new THREE.RingGeometry(p.dist - 0.1, p.dist + 0.1, 128);
+            const orbitMat = new THREE.MeshBasicMaterial({ 
+                color: 0x444444, 
+                transparent: true, 
+                opacity: 0.3,
+                side: THREE.DoubleSide
+            });
+            const orbitRing = new THREE.Mesh(orbitGeo, orbitMat);
+            orbitRing.rotation.x = Math.PI / 2;
+            scene.add(orbitRing);
+
+            if (p.name === "Saturn") {
+                const saturnRingGeo = new THREE.RingGeometry(p.size * 1.4, p.size * 2.2, 64);
+                const saturnRingMat = new THREE.MeshStandardMaterial({
+                    color: 0xaaaaaa,
+                    side: THREE.DoubleSide,
+                    transparent: true,
+                    opacity: 0.5
+                });
+                const saturnRing = new THREE.Mesh(saturnRingGeo, saturnRingMat);
+                saturnRing.rotation.x = Math.PI / 2.5;
+                saturnRing.rotation.y = 0.2;
+                mesh.add(saturnRing);
+            }
+        });
+
+        // UI and Interaction
+        const infoPanel = document.getElementById('info-panel');
+        const speedSlider = document.getElementById('speed-slider');
+        const speedVal = document.getElementById('speed-val');
+        const pauseBtn = document.getElementById('pause-btn');
+
+        let isPaused = false;
+        let globalSpeed = 1;
+        let selectedPlanet = null;
+
+        speedSlider.addEventListener('input', (e) => {
+            globalSpeed = parseFloat(e.target.value);
+            speedVal.innerText = globalSpeed + 'x';
+        });
+
+        pauseBtn.addEventListener('click', () => {
+            isPaused = !isPaused;
+            pauseBtn.innerText = isPaused ? 'Resume' : 'Pause';
+        });
+
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+        let mouseDownPos = { x: 0, y: 0 };
+
+        window.addEventListener('mousedown', (e) => {
+            mouseDownPos.x = e.clientX;
+            mouseDownPos.y = e.clientY;
+        });
+
+        window.addEventListener('click', (event) => {
+            const dx = Math.abs(event.clientX - mouseDownPos.x);
+            const dy = Math.abs(event.clientY - mouseDownPos.y);
+            if (dx > 5 || dy > 5) return;
+
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObjects(planetMeshes);
+
+            if (intersects.length > 0) {
+                selectedPlanet = intersects[0].object;
+                const data = selectedPlanet.userData;
+                infoPanel.innerHTML = `<strong>\${data.name}</strong><br>Diameter: \${data.diameter} km<br>Distance: \${data.distance}M km`;
+                
+                const vector = new THREE.Vector3();
+                selectedPlanet.getWorldPosition(vector);
+                vector.project(camera);
+                
+                infoPanel.style.left = (vector.x * window.innerWidth + window.innerWidth / 2) + 'px';
+                infoPanel.style.top = (vector.y * window.innerHeight + window.innerHeight / 2) + 'px';
+                infoPanel.style.display = 'block';
+            } else {
+                selectedPlanet = null;
+                infoPanel.style.display = 'none';
+            }
+        });
+
+        // Keyboard handling
+        let followMode = false;
+        window.addEventListener('keydown', (e) => {
+            if (e.key.toLowerCase() === 'f') {
+                if (selectedPlanet) {
+                    followMode = !followMode;
+                }
+            }
+            if (e.key === 'Escape') {
+                followMode = false;
+                camera.position.set(0, 120, 260);
+                controls.target.set(0,0,0);
+                controls.update();
+            }
+        });
+
+        // Resize handle
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (!isPaused) {
+                planetMeshes.forEach(mesh => {
+                    const data = mesh.userData;
+                    data.angle += data.speed * globalSpeed;
+                    mesh.position.x = Math.cos(data.angle) * data.dist;
+                    mesh.position.z = Math.sin(data.angle) * data.dist;
+                    mesh.rotation.y += 0.01;
+                });
+            }
+
+            if (followMode && selectedPlanet) {
+                const targetPos = new THREE.Vector3();
+                selectedPlanet.getWorldPosition(targetPos);
+                
+                const offset = new THREE.Vector3(0, 20, 40);
+                const desiredPos = targetPos.clone().add(offset);
+                
+                camera.position.lerp(desiredPos, 0.1);
+                controls.target.copy(targetPos);
+                controls.update();
+            } else {
+                controls.update();
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+    </script>
+</body0>
+</html>
