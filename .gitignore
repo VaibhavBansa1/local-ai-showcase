@@ -1,0 +1,5 @@
+*.blend1
+*.gguf
+*.safetensors
+config.yaml
+.env
