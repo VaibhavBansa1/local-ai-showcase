@@ -1,0 +1,4 @@
+# Pinned versions — do NOT downgrade (decision 1, 2026-12-08)
+# These override whatever LivePortraitKJ/requirements.txt asks for.
+numpy==2.5.4
+scipy==1.18.1
