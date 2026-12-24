@@ -3,3 +3,8 @@
 *.safetensors
 config.yaml
 .env
+
+*.mp4
+*.wav
+venv/
+__pycache__/

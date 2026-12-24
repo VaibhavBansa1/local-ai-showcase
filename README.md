@@ -138,3 +138,11 @@ Ollama settings: `OLLAMA_FLASH_ATTENTION=1`, `OLLAMA_KV_CACHE_TYPE=q8_0`, `OLLAM
 2. Small models can't see their own mistakes: always check the output.
 3. A local agent can do real work if every step has a check and the task has stop rules.
 4. Benchmarks are not your PC: measure on your own hardware.
+## December 2026: engines and quantization
+
+| Test | Folder | Short result |
+| --- | --- | --- |
+| Video editing by a local agent (Strata vs llama.cpp, 2 rounds) | [`video-edit-test/`](video-edit-test/) | Strata writes ~2.3x faster (about 120 vs 55 tok/s); best framing came from Strata, best joke caption from llama.cpp; none postable as-is |
+| ISTA vs Unsloth 3-bit quant of Qwen4 (blind, 16 answers) | [`ista-vs-unsloth/`](ista-vs-unsloth/) | ISTA about 7% faster with cleaner Hindi; tie on the UART guide |
+
+All of these are one-shot results: one prompt, no follow-up fixes. Better prompting would likely improve them, and a rerun can also come out worse.

@@ -1,0 +1,16 @@
+{"label": "X", "prompt": "1-island", "wall_s": 205.9, "finish": "stop", "completion_tokens": 13999, "gen_tok_s": 68.8, "prompt_tok_s": 64.2, "reasoning_chars": 19928}
+{"label": "X", "prompt": "2-saas-design", "wall_s": 164.4, "finish": "stop", "completion_tokens": 11613, "gen_tok_s": 71.0, "prompt_tok_s": 157.3, "reasoning_chars": 22046}
+{"label": "X", "prompt": "3-uart-guide", "wall_s": 92.2, "finish": "stop", "completion_tokens": 6702, "gen_tok_s": 73.1, "prompt_tok_s": 152.2, "reasoning_chars": 16983}
+{"label": "X", "prompt": "4-translation", "wall_s": 18.5, "finish": "stop", "completion_tokens": 1324, "gen_tok_s": 74.0, "prompt_tok_s": 182.6, "reasoning_chars": 3264}
+{"label": "X", "prompt": "1-island", "wall_s": 271.2, "finish": "stop", "completion_tokens": 18479, "gen_tok_s": 68.3, "prompt_tok_s": 237.7, "reasoning_chars": 30982}
+{"label": "X", "prompt": "2-saas-design", "wall_s": 177.8, "finish": "stop", "completion_tokens": 12093, "gen_tok_s": 68.3, "prompt_tok_s": 158.4, "reasoning_chars": 18235}
+{"label": "X", "prompt": "3-uart-guide", "wall_s": 99.6, "finish": "stop", "completion_tokens": 7053, "gen_tok_s": 71.2, "prompt_tok_s": 149.7, "reasoning_chars": 15654}
+{"label": "X", "prompt": "4-translation", "wall_s": 22.5, "finish": "stop", "completion_tokens": 1558, "gen_tok_s": 71.2, "prompt_tok_s": 170.3, "reasoning_chars": 4180}
+{"label": "Y", "prompt": "1-island", "wall_s": 113.3, "finish": "stop", "completion_tokens": 8069, "gen_tok_s": 72.7, "prompt_tok_s": 68.4, "reasoning_chars": 4053}
+{"label": "Y", "prompt": "2-saas-design", "wall_s": 120.3, "finish": "stop", "completion_tokens": 9197, "gen_tok_s": 76.8, "prompt_tok_s": 181.5, "reasoning_chars": 11184}
+{"label": "Y", "prompt": "3-uart-guide", "wall_s": 83.7, "finish": "stop", "completion_tokens": 6542, "gen_tok_s": 78.5, "prompt_tok_s": 177.6, "reasoning_chars": 16694}
+{"label": "Y", "prompt": "4-translation", "wall_s": 14.8, "finish": "stop", "completion_tokens": 1136, "gen_tok_s": 79.3, "prompt_tok_s": 213.2, "reasoning_chars": 2845}
+{"label": "Y", "prompt": "1-island", "wall_s": 150.1, "finish": "stop", "completion_tokens": 11353, "gen_tok_s": 75.9, "prompt_tok_s": 290.1, "reasoning_chars": 13160}
+{"label": "Y", "prompt": "2-saas-design", "wall_s": 131.0, "finish": "stop", "completion_tokens": 10054, "gen_tok_s": 77.1, "prompt_tok_s": 190.0, "reasoning_chars": 18070}
+{"label": "Y", "prompt": "3-uart-guide", "wall_s": 74.6, "finish": "stop", "completion_tokens": 5728, "gen_tok_s": 77.3, "prompt_tok_s": 175.8, "reasoning_chars": 11860}
+{"label": "Y", "prompt": "4-translation", "wall_s": 11.7, "finish": "stop", "completion_tokens": 870, "gen_tok_s": 78.0, "prompt_tok_s": 203.0, "reasoning_chars": 2154}

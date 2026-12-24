@@ -1,0 +1,4 @@
+"config","minutes","aborted","final","final_info","messages","gen_tokens","gen_tok_s","prompt_tok_s","vram_peak_mib","shared_peak_mib"
+"A-strata-unsloth","40.7","False","False","","49 (2 user, 46 tool calls)","0","","n/a","15629","6929"
+"B-llama-unsloth","63.1","False","True","1080,1920  31.061115","30 (1 user, 28 tool calls)","100805","54.2","517.4","15523","195"
+"C-llama-ista","50.9","False","True","1080,1920  39.500000","105 (1 user, 103 tool calls)","113816","56.5","575.1","14997","236"
