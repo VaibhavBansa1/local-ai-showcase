@@ -27,24 +27,23 @@ The good ones are vertical, about 32 s, with the full punchline, a hook, 15 capt
 
 ## Watch the results
 
-Smaller copies (720p). Click a name to open the video.
+The moving previews are silent and 6 seconds long. **Click one for the full video with sound.** If GitHub doesn't play it, use the download button on that page.
 
-**With the detailed instructions** (left to right: uncensored on Strata, normal on Strata, normal on llama.cpp)
+### With the detailed instructions
 
-![Detailed prompt results](examples/preview-detailed.jpg)
+| Uncensored Qwen, Strata | Normal Qwen, Strata | Normal Qwen, llama.cpp |
+| --- | --- | --- |
+| [![Uncensored Qwen, Strata](examples/detailed-uncensored-strata.gif)](examples/detailed-uncensored-strata.mp4)<br>[**Full video with sound**](examples/detailed-uncensored-strata.mp4) | [![Normal Qwen, Strata](examples/detailed-normal-strata.gif)](examples/detailed-normal-strata.mp4)<br>[**Full video with sound**](examples/detailed-normal-strata.mp4) | [![Normal Qwen, llama.cpp](examples/detailed-normal-llamacpp.gif)](examples/detailed-normal-llamacpp.mp4)<br>[**Full video with sound**](examples/detailed-normal-llamacpp.mp4) |
 
-- [Uncensored Qwen, Strata](examples/detailed-uncensored-strata.mp4)
-- [Normal Qwen, Strata](examples/detailed-normal-strata.mp4)
-- [Normal Qwen, llama.cpp](examples/detailed-normal-llamacpp.mp4)
+### With only "Edit this video"
 
-**With only "Edit this video"** (preview: normal on Strata, normal on llama.cpp)
+| Normal Qwen, Strata | Normal Qwen, llama.cpp |
+| --- | --- |
+| [![Normal Qwen, Strata](examples/short-prompt-normal-strata.gif)](examples/short-prompt-normal-strata.mp4)<br>[**Full video with sound**](examples/short-prompt-normal-strata.mp4) | [![Normal Qwen, llama.cpp](examples/short-prompt-normal-llamacpp.gif)](examples/short-prompt-normal-llamacpp.mp4)<br>[**Full video with sound**](examples/short-prompt-normal-llamacpp.mp4) |
 
-![Short prompt results](examples/preview-short.jpg)
-
-- [Normal Qwen, Strata](examples/short-prompt-normal-strata.mp4)
-- [Normal Qwen, llama.cpp](examples/short-prompt-normal-llamacpp.mp4)
-- [First round: uncensored Qwen, Strata](examples/short-prompt-uncensored-strata-first-round.mp4)
-- [First round: normal Qwen, Strata, unfinished](examples/short-prompt-normal-strata-first-round-unfinished.mp4), the one that cut the end of the joke
+| First round: uncensored Qwen, Strata | First round: normal Qwen, Strata, unfinished (cut the end of the joke) |
+| --- | --- |
+| [![Uncensored Qwen, Strata, first round](examples/short-prompt-uncensored-strata-first-round.gif)](examples/short-prompt-uncensored-strata-first-round.mp4)<br>[**Full video with sound**](examples/short-prompt-uncensored-strata-first-round.mp4) | [![Normal Qwen, Strata, unfinished](examples/short-prompt-normal-strata-first-round-unfinished.gif)](examples/short-prompt-normal-strata-first-round-unfinished.mp4)<br>[**Full video with sound**](examples/short-prompt-normal-strata-first-round-unfinished.mp4) |
 
 The uncensored model's second short-prompt run made no video. The other two first-round clean-ups are left out because they look almost the same.
 
