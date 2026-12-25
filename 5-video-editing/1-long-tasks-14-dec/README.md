@@ -4,7 +4,7 @@
 
 **Map:** written task (one prompt) → Hermes Agent → Qwen4-35B-A3B on an engine → the model uses ffmpeg, FilmCraft CLI and faster-whisper on its own → `final.mp4` + its own notes → measured and judged.
 
-**Everything here is one-shot.** Each run got one prompt and no help, no follow-up and no fixes from me. Better prompting or a second pass would likely improve the results, and a rerun can also come out worse: the same setup failed once and succeeded once (see round 2). Qwen4 has shown it can diagnose and fix its own mistakes when pointed at them (see `../comfyui/` and `../qwen4-blender/`), so these are a floor, not a ceiling.
+**Everything here is one-shot.** Each run got one prompt and no help, no follow-up and no fixes from me. Better prompting or a second pass would likely improve the results, and a rerun can also come out worse: the same setup failed once and succeeded once (see round 2). Qwen4 has shown it can diagnose and fix its own mistakes when pointed at them (see `../../3-comfyui/` and `../../2-blender-bedroom/`), so these are a floor, not a ceiling.
 
 **Who did what:** I recorded the videos and judged the results. Claude wrote the task prompts and the runner scripts and collected the numbers. The local model did every edit.
 
@@ -70,4 +70,4 @@ These two rounds are kept as notes only. They are not a fair test of skills:
 - Round 2: the first Strata run used no skill and made no video. The Strata retry, llama.cpp + Unsloth and llama.cpp + ISTA all opened Hermes's own `video-reel-editing` skill.
 - Both rounds used long, step-by-step prompts.
 
-Replaced by `..\vague-edit-test` (a new clip, the same one for every run, a one-line prompt, and one run with the editing skills removed).
+Replaced by [`2-vague-vs-plan-25-dec`](../2-vague-vs-plan-25-dec/) (a new clip, the same one for every run, a one-line prompt, and one run with the editing skills removed).

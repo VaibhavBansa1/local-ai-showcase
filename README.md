@@ -2,8 +2,17 @@
 
 Every result in this repo was produced on one home PC, by AI models running locally, with no cloud. The models wrote their own code: 3D scenes, web pages, designs and Blender files. Every number below was measured on this PC.
 
-**Who did what:** I (Vaibhav) designed and ran the experiments and directed the work. The local models wrote all of the outputs in their folders. Claude (Opus 5.5) wrote setup commands and task specs, reviewed and graded the results, and built one comparison version (in `claude/`).
+**Who did what:** I (Vaibhav) designed and ran the experiments and directed the work. The local models wrote all of the outputs in their folders. Claude (Opus 5.5) wrote setup commands and task specs, reviewed and graded the results, and built one comparison version (in `1-model-comparison/claude/`).
 
+## What's in here
+
+| Folder | The question | Short answer |
+| --- | --- | --- |
+| [`1-model-comparison/`](1-model-comparison/) | Which local model is best at the same tasks? | Qwen4-35B-A3B |
+| [`2-blender-bedroom/`](2-blender-bedroom/) | Can a local model build a 3D scene in Blender? | Yes, in 26 minutes; about 6.5 out of 10 |
+| [`3-comfyui/`](3-comfyui/) | Can it finish a broken image setup by itself? | Yes, with a staged task |
+| [`4-quantization-ista-vs-unsloth/`](4-quantization-ista-vs-unsloth/) | Which 3-bit version of Qwen4 is better? | ISTA is about 7% faster with cleaner Hindi |
+| [`5-video-editing/`](5-video-editing/) | Can it edit a real reel? | Only with a complete plan. **[Watch the videos](5-video-editing/2-vague-vs-plan-25-dec/)** |
 ## The PC
 
 | Part | Spec |
@@ -22,11 +31,11 @@ PC → engine (llama.cpp or Ollama) → model → test (3D island, software desi
 
 | Model | Folder | Type | Size (total / active per word) | Quantization | Engine |
 | --- | --- | --- | --- | --- | --- |
-| Qwen4-35B-A3B | `qwen4-35b/`, `qwen4-blender/` | Mixture of Experts | about 56B total (35B main + 20.5B lookup table), about 3.8B active | UD-IQ3_XXS (about 3 bits), 28.7 GB file | llama.cpp |
-| Inkling 2 Mini | `inkling2-mini/` | Mixture of Experts + looped layers | 26.4B total, 3.4B active | UD-Q4_K_XL (about 4 bits), 18 GB file | llama.cpp |
-| Qwen3.8 27B | `qwen3.8-27b/` | Dense | 27B, all active | IQ3_XS (about 3 bits) | Ollama |
-| Gemma 4 12B | `gemma4-12b/` | Dense | 11.9B, all active | Q4_K_M (about 4 bits), 7.4 GB model + 0.2 GB vision part | Ollama (`gemma4:12b`) |
-| Claude Opus 5.5 | `claude/` | Cloud model, comparison only | not published | not applicable | Anthropic cloud |
+| Qwen4-35B-A3B | `1-model-comparison/qwen4-35b/`, `2-blender-bedroom/` | Mixture of Experts | about 56B total (35B main + 20.5B lookup table), about 3.8B active | UD-IQ3_XXS (about 3 bits), 28.7 GB file | llama.cpp |
+| Inkling 2 Mini | `1-model-comparison/inkling2-mini/` | Mixture of Experts + looped layers | 26.4B total, 3.4B active | UD-Q4_K_XL (about 4 bits), 18 GB file | llama.cpp |
+| Qwen3.8 27B | `1-model-comparison/qwen3.8-27b/` | Dense | 27B, all active | IQ3_XS (about 3 bits) | Ollama |
+| Gemma 4 12B | `1-model-comparison/gemma4-12b/` | Dense | 11.9B, all active | Q4_K_M (about 4 bits), 7.4 GB model + 0.2 GB vision part | Ollama (`gemma4:12b`) |
+| Claude Opus 5.5 | `1-model-comparison/claude/` | Cloud model, comparison only | not published | not applicable | Anthropic cloud |
 
 **Simple terms:** *Dense* means every part of the model works on every word. *Mixture of Experts* means only a few "expert" parts work on each word, so most of the model can sit in normal RAM without slowing it down much. *Quantization* means storing the model's numbers with fewer bits so it fits on the card: 3-bit is smaller and slightly less accurate than 4-bit.
 
@@ -69,11 +78,11 @@ Inkling was the best local island among the first three models. Qwen4 arrived la
 | 4 | Qwen3.8 27B (agent) | 12.8 minutes with thinking off; huge flat black roofs |
 | 5 | Gemma 4 12B | Island sideways; in round 2 it claimed 12 fixes and saved nothing |
 
-### Multi-tenant SaaS design test (`design-test/`)
+### Multi-tenant SaaS design test (`1-model-comparison/design-test/`)
 
 All models recommended database-level isolation (PostgreSQL row-level security). Qwen4-35B-A3B gave the strongest answer (32 endpoints, correct per-transaction settings, roles kept out of the login token). Inkling 2 Mini gave the best round 1 design in 77 seconds.
 
-### Blender bedroom (`qwen4-blender/`)
+### Blender bedroom (`2-blender-bedroom/`)
 
 Qwen4-35B-A3B, driving Blender 5.1.2 through Hermes Agent, built a stylized night bedroom with a seated person at a laptop:
 
@@ -82,7 +91,7 @@ Qwen4-35B-A3B, driving Blender 5.1.2 through Hermes Agent, built a stylized nigh
 - It adapted to Blender 5.1 API changes by itself.
 - It was not allowed to render (the GPU was busy running it), so the comic style failed: grade about 6.5 out of 10.
 
-### ComfyUI: finishing the image and video setup (`comfyui/`)
+### ComfyUI: finishing the image and video setup (`3-comfyui/`)
 
 I installed ComfyUI and downloaded the models myself. Qwen4-35B-A3B, working through Hermes Agent from a staged task spec written by Claude, then finished the setup:
 
@@ -92,7 +101,7 @@ I installed ComfyUI and downloaded the models myself. Qwen4-35B-A3B, working thr
 - Researched MuseTalk nodes from source code: none support the V1.5 weights.
 - Wrote the two workflow files and `check_workflow.py`, then broke a workflow on purpose to prove the checker catches errors. That test exposed a bug where the checker skipped filename checks; it fixed it.
 
-I spot-checked four of its claims (file hash, numpy version, package count, installed nodes): all four were true. The bedroom images in `comfyui/` were generated from its workflow, using depth and line passes rendered from the Blender scene.
+I spot-checked four of its claims (file hash, numpy version, package count, installed nodes): all four were true. The bedroom images in `3-comfyui/` were generated from its workflow, using depth and line passes rendered from the Blender scene.
 
 ### UART guide and Hindi translation
 
@@ -100,7 +109,7 @@ Qwen4-35B-A3B gave the most practical UART guide and clean Hindi. Inkling 2 Mini
 
 ## How to view
 
-Open any `.html` file in Chrome. Drag to orbit, scroll to zoom. Screenshots of every result are in `screenshots/`.
+Open any `.html` file in Chrome. Drag to orbit, scroll to zoom. Screenshots of every result are in `1-model-comparison/screenshots/`.
 
 ## Commands that worked
 
@@ -138,12 +147,13 @@ Ollama settings: `OLLAMA_FLASH_ATTENTION=1`, `OLLAMA_KV_CACHE_TYPE=q8_0`, `OLLAM
 2. Small models can't see their own mistakes: always check the output.
 3. A local agent can do real work if every step has a check and the task has stop rules.
 4. Benchmarks are not your PC: measure on your own hardware.
+
 ## December 2026: engines and quantization
 
 | Test | Folder | Short result |
 | --- | --- | --- |
-| Video editing by a local agent (Strata vs llama.cpp, 2 rounds) | [`video-edit-test/`](video-edit-test/) | Strata writes ~2.3x faster (about 120 vs 55 tok/s); best framing came from Strata, best joke caption from llama.cpp; none postable as-is |
-| ISTA vs Unsloth 3-bit quant of Qwen4 (blind, 16 answers) | [`ista-vs-unsloth/`](ista-vs-unsloth/) | ISTA about 7% faster with cleaner Hindi; tie on the UART guide |
-| Vague prompt vs detailed plan, 10 video editing runs | [`vague-edit-test/`](vague-edit-test/) | "Edit this video" gave no usable reel; a complete plan gave three nearly postable ones |
+| Video editing by a local agent (Strata vs llama.cpp, 2 rounds) | [`5-video-editing/1-long-tasks-14-dec/`](5-video-editing/1-long-tasks-14-dec/) | Strata writes ~2.3x faster (about 120 vs 55 tok/s); best framing came from Strata, best joke caption from llama.cpp; none postable as-is |
+| ISTA vs Unsloth 3-bit quant of Qwen4 (blind, 16 answers) | [`4-quantization-ista-vs-unsloth/`](4-quantization-ista-vs-unsloth/) | ISTA about 7% faster with cleaner Hindi; tie on the UART guide |
+| Vague prompt vs detailed plan, 10 video editing runs | [`5-video-editing/2-vague-vs-plan-25-dec/`](5-video-editing/2-vague-vs-plan-25-dec/) | "Edit this video" gave no usable reel; a complete plan gave three nearly postable ones |
 
 All of these are one-shot results: one prompt, no follow-up fixes. Better prompting would likely improve them, and a rerun can also come out worse.

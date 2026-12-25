@@ -11,7 +11,7 @@
 | --- | --- |
 | Files | Unsloth `UD-IQ3_XXS` vs ISTA `GSQ-RCO IQ3_XXS` (14.5 GB). Both use the same Unsloth lookup table (IQ4_NL, about 4.5-bit) |
 | Engine | llama.cpp b12977, identical flags: `-cmoe --moe-cache-mib 8000 -c 131072 -np 2 --kv-unified`, q8_0 KV cache, Unsloth sampling (temp 1.0, top-p 0.95, top-k 20) |
-| Prompts | `../prompts/` 1-island, 2-saas-design, 3-uart-guide, 4-translation |
+| Prompts | `../1-model-comparison/prompts/` 1-island, 2-saas-design, 3-uart-guide, 4-translation |
 | Runs | 2 per prompt per model, 16 answers |
 
 ## Speed (all 16 answers finished normally)

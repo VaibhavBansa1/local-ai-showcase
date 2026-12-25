@@ -7,9 +7,12 @@ config.yaml
 *.mp4
 *.wav
 venv/
+node_modules/
 __pycache__/
 
-# raw files, logs and test copies: never publish
+# raw files, logs and private notes: never publish
 /_work/
-/vague-edit-test/**/*.log
-!/vague-edit-test/examples/*.mp4
+/5-video-editing/**/*.log
+
+# small example videos are published on purpose
+!/5-video-editing/**/examples/*.mp4
