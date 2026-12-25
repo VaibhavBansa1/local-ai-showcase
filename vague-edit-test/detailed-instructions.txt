@@ -1,0 +1,35 @@
+Edit this video: {CLIP}
+Save the result as final.mp4 in the same folder.
+
+What the video is: a short Hindi comedy sketch. One man plays two friends, sitting on opposite sides of the frame. Friend A keeps saying he will do something big. Friend B says: so you will get placed and make your name big? A says no, he wants his criminal record to be big. B tells him off. A seems to agree, then the punchline: he should make his name so big that they struggle to fit it on his criminal record. The last words are the joke, so never cut them.
+
+Make this edit:
+
+1. Keep only these parts of the source, in this order (seconds). Everything else is camera movement or waiting.
+   0.90-6.80, 10.15-13.70, 17.40-24.00, 26.55-29.40, 30.05-35.75, 40.75-48.50
+   The result is about 32.3 seconds.
+
+2. Make it vertical, 1080x1920, by cropping the 1920x1080 picture so it fills the whole screen. No blurred bars and no black bars. In each part the speaker's face must be fully visible, so look at a frame from each part and choose the crop position for that part.
+
+3. Keep his original voice. No music, no AI voice, no noise removal. Even out the loudness to about -14 LUFS with a true peak below -1 dB.
+
+4. Burn in these English captions. Times are seconds in the finished video. Big bold white text with a thick black outline, centred, in the lower third, at least 60 px from the left and right edges, at most two lines.
+   0.00-2.65  I'll do something BIG, bro.
+   2.70-4.25  Something really BIG.
+   4.30-5.80  College is almost over...
+   5.95-7.55  So you'll get placed and all,
+   7.60-9.35  but you'll make your NAME BIG, right?
+   9.45-12.70  No, bro. I don't want a big name.
+   13.10-16.15  I want a big CRIMINAL RECORD.
+   16.25-19.00  What's this obsession with crime?
+   19.05-20.20  Why are you like this?
+   20.25-22.75  Think of something good. Make your NAME BIG.
+   22.80-24.50  Do something useful.
+   24.65-26.10  You're right, bro.
+   26.10-28.00  I should make my NAME BIG...
+   28.95-30.10  ...so BIG that they struggle
+   30.10-32.30  to fit it on my CRIMINAL RECORD.
+
+5. Show this hook at the top for the first 2.6 seconds, black text on a white box: POV: your friend asks about your future plans
+
+6. Before you finish, check final.mp4: length, size, sound, and look at one frame from each part to confirm that the face is visible and the captions are readable and not cut off. Fix what is wrong.

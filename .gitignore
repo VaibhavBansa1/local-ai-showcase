@@ -8,3 +8,7 @@ config.yaml
 *.wav
 venv/
 __pycache__/
+
+# raw files, logs and test copies: never publish
+/_work/
+/vague-edit-test/**/*.log
