@@ -12,3 +12,4 @@ __pycache__/
 # raw files, logs and test copies: never publish
 /_work/
 /vague-edit-test/**/*.log
+!/vague-edit-test/examples/*.mp4

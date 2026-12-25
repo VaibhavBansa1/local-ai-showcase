@@ -25,6 +25,29 @@ The good ones are vertical, about 32 s, with the full punchline, a hook, 15 capt
 | 3. Normal Qwen, llama.cpp, skills | 18.2 min | Clean-up only |
 | 4. Normal Qwen, llama.cpp, no editing skills | 5.0 min | Clean-up only |
 
+## Watch the results
+
+Smaller copies (720p). Click a name to open the video.
+
+**With the detailed instructions** (left to right: uncensored on Strata, normal on Strata, normal on llama.cpp)
+
+![Detailed prompt results](examples/preview-detailed.jpg)
+
+- [Uncensored Qwen, Strata](examples/detailed-uncensored-strata.mp4)
+- [Normal Qwen, Strata](examples/detailed-normal-strata.mp4)
+- [Normal Qwen, llama.cpp](examples/detailed-normal-llamacpp.mp4)
+
+**With only "Edit this video"** (preview: normal on Strata, normal on llama.cpp)
+
+![Short prompt results](examples/preview-short.jpg)
+
+- [Normal Qwen, Strata](examples/short-prompt-normal-strata.mp4)
+- [Normal Qwen, llama.cpp](examples/short-prompt-normal-llamacpp.mp4)
+- [First round: uncensored Qwen, Strata](examples/short-prompt-uncensored-strata-first-round.mp4)
+- [First round: normal Qwen, Strata, unfinished](examples/short-prompt-normal-strata-first-round-unfinished.mp4), the one that cut the end of the joke
+
+The uncensored model's second short-prompt run made no video. The other two first-round clean-ups are left out because they look almost the same.
+
 ## Things we did not expect
 
 - In 5 of 7 short-prompt runs the model wrote that this was probably a test or a benchmark. In the 3 detailed runs it did not. Two of those five runs had folder names that gave it away.
@@ -37,4 +60,4 @@ The good ones are vertical, about 32 s, with the full punchline, a hook, 15 capt
 - Job 6 hung for 29 minutes on a setup question at its first start and was restarted. The time above is the restart only.
 - One run per setup. Treat every number as an example, not proof.
 
-`system-use.csv` has RAM, GPU and token samples from the first round. Videos and logs are not published.
+`system-use.csv` has RAM, GPU and token samples from the first round. Logs are not published.
